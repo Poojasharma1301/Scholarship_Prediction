@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Predictor</title>
+    <style>
+    body {
+        background-image: url('https://i.pinimg.com/736x/cc/8c/1d/cc8c1d666f81a839e78cc83749a7a3fb.jpg'); /* Replace 'background.jpg' with the path to your background image */
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        color: #333;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.8);
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    form {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    input[type="number"],
+    select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+
+    .prediction {
+        text-align: center;
+        font-size: 1.2em;
+        font-weight: bold;
+        color: #007bff;
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+    <h2>Scholarship Predictor</h2>
+    <form action="/predict" method="post">
+        <label for="GP">GPA:</label>
+            <input type="number" id="GPA" name="GPA" step="0.01" required>
+            
+            <label for="10th_Percentage">10th Percentage:</label>
+            <input type="number" id="10th_Percentage" name="10th Percentage" step="0.01" required>
+            
+            <label for="12th_Percentage">12th Percentage:</label>
+            <input type="number" id="12th_Percentage" name="12th Percentage" step="0.01" required>
+
+            <label for="Family_Income">Family Income:</label>
+            <input type="number" id="Family_Income" name="Family Income" step="0.01" required>
+
+        <label for="extracurricular">Extracurricular Activities:</label>
+        <select id="extracurricular" name="Extracurricular Activities">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select><br><br>
+
+        <label for="essay_quality">Essay Quality:</label>
+        <select id="essay_quality" name="Essay Quality">
+            <option value="poor">Poor</option>
+            <option value="fair">Fair</option>
+            <option value="good">Good</option>
+            <option value="excellent">Excellent</option>
+        </select><br><br>
+
+        <label for="recommendation">Letters of Recommendation:</label>
+        <select id="recommendation" name="Letters of Recommendation">
+            <option value="weak">Weak</option>
+            <option value="moderate">Moderate</option>
+            <option value="strong">Strong</option>
+        </select><br><br>
+
+        <label for="financial_need">Financial Need:</label>
+        <select id="financial_need" name="Financial Need">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select><br><br>
+
+        <label for="major">Major:</label>
+        <select id="major" name="Major">
+            <option value="Engineering">Engineering</option>
+            <option value="Medicine">Medicine</option>
+            <option value="Arts">Arts</option>
+            <option value="Science">Science</option>
+            <option value="Business">Business</option>
+        </select><br><br>
+
+        <label for="state_of_residence">State of Residence:</label>
+        <select id="state_of_residence" name="State of Residence">
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Kerala">Kerala</option>
+        </select><br><br>
+
+        <label for="leadership_experience">Leadership Experience:</label>
+        <select id="leadership_experience" name="Leadership Experience">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select><br><br>
+
+        <label for="volunteer_work">Volunteer Work:</label>
+        <select id="volunteer_work" name="Volunteer Work">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select><br><br>
+
+        <label for="work_experience">Work Experience:</label>
+        <select id="work_experience" name="Work Experience">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select><br><br>
+
+        <label for="family_background">Family Background:</label>
+        <select id="family_background" name="Family Background">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select><br><br>
+
+        <input type="submit" value="Predict">
+    </form>
+    {% if prediction %}
+    <h2>Predicted Scholarship: {{ prediction }}</h2>
+    {% endif %}
+</div>
+</body>
+</html>
